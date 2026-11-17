@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news_app/core/DI/di.dart';
 import 'package:news_app/core/resources/app_theme.dart';
 import 'package:news_app/core/resources/my_bloc_observers.dart';
 import 'package:news_app/core/resources/routes_manager.dart';
 import 'package:news_app/screens/home_screen/home_screen.dart';
 
 void main() {
-   Bloc.observer = MyBlocObserver();
-  runApp(const MyApp(
-     
-  ));
+  Bloc.observer = MyBlocObserver();
+  configureDependencies();
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -20,11 +20,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-       designSize: const Size(393, 852),
+      designSize: const Size(393, 852),
       minTextAdapt: true,
       splitScreenMode: true,
 
-     builder: (context, child) {
+      builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: AppTheme.lightTheme,
@@ -37,4 +37,3 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-

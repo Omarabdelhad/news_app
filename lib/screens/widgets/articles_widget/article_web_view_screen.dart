@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/models/articles/article.dart';
+import 'package:news_app/data/models/articles/article.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 class ArticleWebViewScreen extends StatefulWidget {

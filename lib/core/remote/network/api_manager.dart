@@ -1,11 +1,13 @@
 import 'package:dio/dio.dart';
+import 'package:injectable/injectable.dart';
 import 'package:news_app/core/resources/app_constants.dart';
-import 'package:news_app/models/articles/articleResponse.dart';
-import 'package:news_app/models/sources/source_response.dart';
-
+import 'package:news_app/data/models/articles/articleResponse.dart';
+import 'package:news_app/data/models/sources/source_response.dart';
+@singleton
 class ApiManager {
-  static final Dio dio = Dio(BaseOptions(baseUrl: 'https://newsapi.org'));
-  static Future<SourceResponse> getSources(String categoryId) async {
+ 
+  final Dio dio = Dio(BaseOptions(baseUrl: 'https://newsapi.org'));
+  Future<SourceResponse> getSources(String categoryId) async {
     var response = await dio.get(
       '/v2/top-headlines/sources',
       queryParameters: {'apikey': sources.apiKey, 'category': categoryId},
@@ -14,7 +16,7 @@ class ApiManager {
     return sourceResponse;
   }
 
-  static Future<ArticlesResponse> getArticles(String sourceId) async {
+  Future<ArticlesResponse> getArticles(String sourceId) async {
     var response = await dio.get(
       '/v2/everything',
       queryParameters: {'apikey': sources.apiKey, 'sources': sourceId},
@@ -22,7 +24,8 @@ class ApiManager {
     var articlesResponse = ArticlesResponse.fromJson(response.data);
     return articlesResponse;
   }
-  static Future<ArticlesResponse> searchArticles(String query) async {
+
+  Future<ArticlesResponse> searchArticles(String query) async {
     final response = await dio.get(
       '/v2/everything',
       queryParameters: {

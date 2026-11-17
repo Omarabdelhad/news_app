@@ -1,4 +1,4 @@
-import 'package:news_app/models/sources/source.dart';
+import 'package:news_app/data/models/sources/source.dart';
 
 
 class Article {

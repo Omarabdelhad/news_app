@@ -1,17 +1,18 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/core/remote/network/api_manager.dart';
-import 'package:news_app/models/articles/article.dart';
-import 'package:news_app/models/sources/source.dart';
-
+import 'package:injectable/injectable.dart';
+import 'package:news_app/data/models/articles/article.dart';
+import 'package:news_app/repository/articles_repo.dart';
+@injectable
 class ArticlesListViewModel extends Cubit<ArticlesListStates> {
-  ArticlesListViewModel() : super(LoadingState());
+  ArticlesListViewModel(this.articlesRepo) : super(LoadingState());
+  ArticlesRepo articlesRepo;
   getArticlesList(String sourceId) async {
     try {
-      var response = await ApiManager.getArticles(sourceId);
+      var response = await articlesRepo.FetchArticles(sourceId);
       if (response.status == 'error') {
         emit(ErrorState(response.message!));
       } else {
-        emit(SuccessState(response.articles??[]));
+        emit(SuccessState(response.articles ?? []));
       }
     } catch (e) {
       emit(ErrorState('No Internet Connection'));

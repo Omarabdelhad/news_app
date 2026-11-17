@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:news_app/core/resources/app_constants.dart';
-import 'package:news_app/models/sources/source.dart';
+import 'package:news_app/data/models/sources/source.dart';
 
 class SourceResponse {
   SourceResponse({this.status, this.sources});

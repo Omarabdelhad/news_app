@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news_app/core/DI/di.dart';
 import 'package:news_app/core/remote/network/api_manager.dart';
 import 'package:news_app/core/resources/app_colors.dart';
-import 'package:news_app/models/articles/articleResponse.dart';
+import 'package:news_app/data/models/articles/articleResponse.dart';
+import 'package:news_app/repository/articles_repo.dart';
 import 'package:news_app/screens/widgets/articles_widget/widgets/article_item.dart';
 
 class SearchArticles extends StatefulWidget {
+  
   const SearchArticles({super.key});
 
   @override
@@ -36,7 +39,7 @@ class _SearchArticlesState extends State<SearchArticles> {
           onChanged: (String text) {
             final query = text.trim();
             setState(() {
-              future = query.isEmpty ? null : ApiManager.searchArticles(query);
+              future = query.isEmpty ? null : getIt.get<ArticlesRepo>().searchArticles(query);
             });
           },
           decoration: InputDecoration(

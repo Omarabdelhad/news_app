@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:news_app/core/resources/app_colors.dart';
 import 'package:news_app/core/resources/assets_manager.dart';
 import 'package:news_app/core/resources/strings_manager.dart';
-import 'package:news_app/models/category_model.dart';
+import 'package:news_app/data/models/category_model.dart';
 
 class CategoryItem extends StatelessWidget {
   final int index;

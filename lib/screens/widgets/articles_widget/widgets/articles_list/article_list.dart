@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news_app/core/DI/di.dart';
 import 'package:news_app/core/remote/network/api_manager.dart';
-import 'package:news_app/models/articles/article.dart';
+import 'package:news_app/data/datasource_impl/sources/articles/articles_dao_impl.dart';
+import 'package:news_app/data/models/articles/article.dart';
+import 'package:news_app/data/repository_impl/articles_repo_impl.dart';
 import 'package:news_app/screens/widgets/articles_widget/widgets/article_item.dart';
 import 'package:news_app/screens/widgets/articles_widget/widgets/articles_list/view_model/articles_list_view_model.dart';
 
@@ -19,7 +22,7 @@ class _ArticleListState extends State<ArticleList> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          ArticlesListViewModel()..getArticlesList(widget.sourceId),
+          getIt.get<ArticlesListViewModel>()..getArticlesList(widget.sourceId),
       child: BlocBuilder<ArticlesListViewModel, ArticlesListStates>(
         builder: (context, state) {
           switch (state) {

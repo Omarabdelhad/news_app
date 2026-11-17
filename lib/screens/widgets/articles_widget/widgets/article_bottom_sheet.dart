@@ -1,7 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_app/core/resources/app_colors.dart';
-import 'package:news_app/models/articles/article.dart';
+import 'package:news_app/data/models/articles/article.dart';
 import 'package:news_app/screens/widgets/articles_widget/article_web_view_screen.dart';
 
 class ArticleBottomSheet extends StatelessWidget {
@@ -12,6 +13,7 @@ class ArticleBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: REdgeInsets.all(8),
+      margin: REdgeInsets.all(16),
       decoration: BoxDecoration(
         color: AppColors.lightPrimaryColor,
         borderRadius: BorderRadius.circular(16.r),
@@ -22,10 +24,12 @@ class ArticleBottomSheet extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8.r),
-            child: Image.network(
-              article.urlToImage ?? '',
+            child: CachedNetworkImage(
+             imageUrl: article.urlToImage ?? '',
               height: 220.h,
               fit: BoxFit.cover,
+              errorWidget: (context, url, error) => Icon(Icons.error),
+              placeholder: (context, url) => Center(child: CircularProgressIndicator()),
             ),
           ),
           Text(
